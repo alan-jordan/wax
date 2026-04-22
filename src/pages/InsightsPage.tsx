@@ -149,7 +149,8 @@ function useEnrich(collection: StoredRecord[]) {
     [cache, now],
   )
   const missing = collection.filter(r => !freshCache[r.id])
-  const hasFresh = Object.keys(freshCache).length > 0
+  const enrichedCount = collection.filter(r => !!freshCache[r.id]).length
+  const hasFresh = enrichedCount > 0
 
   const start = useCallback(async () => {
     if (!missing.length) return
@@ -190,26 +191,30 @@ function useEnrich(collection: StoredRecord[]) {
 
   const cancel = useCallback(() => { cancelRef.current = true }, [])
 
-  return { freshCache, missing, hasFresh, status, progress, start, cancel }
+  return { freshCache, missing, hasFresh, enrichedCount, status, progress, start, cancel }
 }
 
 function EnrichSection({ collection }: { collection: StoredRecord[] }) {
-  const { freshCache, missing, hasFresh, status, progress, start, cancel } = useEnrich(collection)
+  const { freshCache, missing, hasFresh, enrichedCount, status, progress, start, cancel } = useEnrich(collection)
 
-  const priced = Object.values(freshCache).filter(e => e.lowest_price !== null)
-  const totalValue = priced.reduce((s, e) => s + (e.lowest_price ?? 0), 0)
-  const currencies = [...new Set(priced.map(e => e.currency).filter(Boolean))]
+  // Scope all derived stats to the current collection only — the cache
+  // may contain entries for records that have since been removed.
+  const collectionEntries = collection
+    .map(r => ({ r, e: freshCache[r.id] ?? null }))
+    .filter((x): x is { r: StoredRecord; e: EnrichEntry } => x.e !== null)
+
+  const priced = collectionEntries.filter(({ e }) => e.lowest_price !== null)
+  const totalValue = priced.reduce((s, { e }) => s + (e.lowest_price ?? 0), 0)
+  const currencies = [...new Set(priced.map(({ e }) => e.currency).filter(Boolean))]
   const mixedCurrency = currencies.length > 1
 
-  const topPriced = collection
-    .map(r => ({ r, e: freshCache[r.id] }))
-    .filter(({ e }) => e?.lowest_price != null)
+  const topPriced = priced
     .sort((a, b) => (b.e.lowest_price ?? 0) - (a.e.lowest_price ?? 0))
     .slice(0, 10)
 
   const countryCounts = countBy(
-    Object.values(freshCache).filter(e => e.country),
-    e => e.country!,
+    collectionEntries.filter(({ e }) => e.country),
+    ({ e }) => e.country!,
     15,
   )
 
@@ -222,7 +227,7 @@ function EnrichSection({ collection }: { collection: StoredRecord[] }) {
           <h2 className="text-sm font-semibold">Market prices &amp; country</h2>
           <p className="text-xs text-wax-muted mt-0.5">
             {hasFresh
-              ? `${Object.keys(freshCache).length} of ${collection.length} records enriched`
+              ? `${enrichedCount} of ${collection.length} records enriched`
               : 'Fetches Discogs Marketplace + country data per release'}
           </p>
         </div>
