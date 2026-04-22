@@ -17,7 +17,7 @@ export default function SearchBar({
 
   return (
     <div className="relative w-full max-w-2xl mx-auto">
-      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[--color-wax-muted] pointer-events-none">
+      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-wax-muted pointer-events-none">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -32,9 +32,9 @@ export default function SearchBar({
         autoFocus={autoFocus}
         className={[
           'w-full pl-10 pr-4 py-3 rounded-xl text-sm',
-          'bg-[--color-wax-surface] border border-[--color-wax-border]',
-          'text-white placeholder:text-[--color-wax-muted]',
-          'focus:outline-none focus:ring-2 focus:ring-[--color-wax-accent] focus:border-transparent',
+          'bg-wax-surface border border-wax-border',
+          'text-white placeholder:text-wax-muted',
+          'focus:outline-none focus:ring-2 focus:ring-wax-accent focus:border-transparent',
           'transition-shadow duration-150',
         ].join(' ')}
       />
@@ -44,7 +44,7 @@ export default function SearchBar({
             onChange('')
             inputRef.current?.focus()
           }}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-[--color-wax-muted] hover:text-white transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-wax-muted hover:text-white transition-colors"
           aria-label="Clear search"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

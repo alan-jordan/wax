@@ -50,6 +50,41 @@ export interface DiscogsRelease {
   uri: string
 }
 
+export interface DiscogsCollectionRelease {
+  id: number
+  date_added: string
+  basic_information: {
+    id: number
+    title: string
+    year: number
+    thumb: string
+    cover_image: string
+    resource_url: string
+    uri: string
+    artists: { name: string; id: number }[]
+    genres: string[]
+    styles: string[]
+    formats: { name: string; qty: string; descriptions?: string[] }[]
+    labels: { name: string; catno: string; id: number }[]
+  }
+}
+
+export interface DiscogsMarketplaceStats {
+  lowest_price: { currency: string; value: number } | null
+  num_for_sale: number
+  blocked_from_sale: boolean
+}
+
+export interface DiscogsCollectionResponse {
+  releases: DiscogsCollectionRelease[]
+  pagination: {
+    page: number
+    pages: number
+    per_page: number
+    items: number
+  }
+}
+
 /** Flat record stored in localStorage */
 export interface StoredRecord {
   id: number
@@ -61,4 +96,8 @@ export interface StoredRecord {
   resource_url: string
   uri: string
   added_at: number
+  genres?: string[]
+  styles?: string[]
+  formats?: string[]
+  labels?: string[]
 }

@@ -31,12 +31,12 @@ export default function AlbumCard({ record, onClick, selected = false }: AlbumCa
       onClick={() => onClick?.(record)}
       className={[
         'group relative w-full aspect-square overflow-hidden rounded-lg',
-        'bg-[--color-wax-surface] border transition-all duration-150',
+        'bg-wax-surface border transition-all duration-150',
         'hover:scale-[1.02] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2',
-        'focus-visible:ring-[--color-wax-accent]',
+        'focus-visible:ring-wax-accent',
         selected
-          ? 'border-[--color-wax-accent] ring-2 ring-[--color-wax-accent]'
-          : 'border-[--color-wax-border]',
+          ? 'border-wax-accent ring-2 ring-wax-accent'
+          : 'border-wax-border',
       ].join(' ')}
     >
       <img

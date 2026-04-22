@@ -37,7 +37,7 @@ export default function AlbumGrid({
 
   if (records.length === 0) {
     return (
-      <div className="flex items-center justify-center h-64 text-[--color-wax-muted]">
+      <div className="flex items-center justify-center h-64 text-wax-muted">
         {emptyMessage}
       </div>
     )

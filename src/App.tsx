@@ -3,6 +3,7 @@ import SearchPage from '@/pages/SearchPage'
 import CollectionPage from '@/pages/CollectionPage'
 import WishlistPage from '@/pages/WishlistPage'
 import RecommendationsPage from '@/pages/RecommendationsPage'
+import InsightsPage from '@/pages/InsightsPage'
 import Nav from '@/components/Nav'
 
 function Layout() {
@@ -26,6 +27,7 @@ const router = createBrowserRouter([
       { path: 'collection', element: <CollectionPage /> },
       { path: 'wishlist', element: <WishlistPage /> },
       { path: 'recommendations', element: <RecommendationsPage /> },
+      { path: 'insights', element: <InsightsPage /> },
     ],
   },
 ])

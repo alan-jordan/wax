@@ -27,7 +27,7 @@ export default function SearchPage() {
       <div className="px-6 py-4">
         <SearchBar value={query} onChange={setQuery} autoFocus />
         {data && (
-          <p className="text-xs text-[--color-wax-muted] mt-2 text-center">
+          <p className="text-xs text-wax-muted mt-2 text-center">
             {data.pagination.items.toLocaleString()} results
           </p>
         )}
@@ -35,7 +35,7 @@ export default function SearchPage() {
 
       <div className="flex-1 overflow-hidden">
         {!debouncedQuery.trim() && (
-          <div className="flex flex-col items-center justify-center h-full gap-2 text-[--color-wax-muted]">
+          <div className="flex flex-col items-center justify-center h-full gap-2 text-wax-muted">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -45,7 +45,7 @@ export default function SearchPage() {
         )}
 
         {isLoading && (
-          <div className="flex items-center justify-center h-full text-[--color-wax-muted] animate-pulse">
+          <div className="flex items-center justify-center h-full text-wax-muted animate-pulse">
             Searching…
           </div>
         )}
@@ -65,7 +65,7 @@ export default function SearchPage() {
         )}
 
         {!isLoading && debouncedQuery && results.length === 0 && (
-          <div className="flex items-center justify-center h-full text-[--color-wax-muted]">
+          <div className="flex items-center justify-center h-full text-wax-muted">
             No results for &ldquo;{debouncedQuery}&rdquo;
           </div>
         )}

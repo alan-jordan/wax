@@ -38,7 +38,7 @@ export default function CollectionToggle({ record }: CollectionToggleProps) {
           'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
           owned
             ? 'bg-green-600 text-white hover:bg-green-700'
-            : 'bg-[--color-wax-surface] border border-[--color-wax-border] text-gray-300 hover:border-green-500 hover:text-green-400',
+            : 'bg-wax-surface border border-wax-border text-gray-300 hover:border-green-500 hover:text-green-400',
         ].join(' ')}
         title={owned ? 'Remove from collection' : 'Add to collection'}
       >
@@ -54,8 +54,8 @@ export default function CollectionToggle({ record }: CollectionToggleProps) {
         className={[
           'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
           wanted
-            ? 'bg-[--color-wax-accent] text-black hover:bg-yellow-400'
-            : 'bg-[--color-wax-surface] border border-[--color-wax-border] text-gray-300 hover:border-[--color-wax-accent] hover:text-[--color-wax-accent]',
+            ? 'bg-wax-accent text-black hover:bg-yellow-400'
+            : 'bg-wax-surface border border-wax-border text-gray-300 hover:border-wax-accent hover:text-wax-accent',
         ].join(' ')}
         title={wanted ? 'Remove from wishlist' : 'Add to wishlist'}
       >

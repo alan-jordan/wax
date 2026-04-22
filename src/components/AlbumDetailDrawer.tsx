@@ -43,7 +43,7 @@ export default function AlbumDetailDrawer({ record, onClose }: AlbumDetailDrawer
       <aside
         className={[
           'fixed top-0 right-0 h-full w-full max-w-md z-50',
-          'bg-[--color-wax-surface] border-l border-[--color-wax-border]',
+          'bg-wax-surface border-l border-wax-border',
           'overflow-y-auto shadow-2xl',
           'transition-transform duration-300 ease-out',
           isOpen ? 'translate-x-0' : 'translate-x-full',
@@ -76,7 +76,7 @@ export default function AlbumDetailDrawer({ record, onClose }: AlbumDetailDrawer
               <div>
                 <h2 className="text-xl font-bold text-white leading-tight">{record.title}</h2>
                 {'year' in record && record.year && (
-                  <p className="text-[--color-wax-muted] text-sm mt-0.5">{record.year}</p>
+                  <p className="text-wax-muted text-sm mt-0.5">{record.year}</p>
                 )}
               </div>
 
@@ -84,26 +84,26 @@ export default function AlbumDetailDrawer({ record, onClose }: AlbumDetailDrawer
 
               {/* Detailed info from API */}
               {isLoading && (
-                <p className="text-[--color-wax-muted] text-sm animate-pulse">Loading details…</p>
+                <p className="text-wax-muted text-sm animate-pulse">Loading details…</p>
               )}
 
               {release && (
                 <div className="space-y-3 text-sm">
                   {release.genres?.length > 0 && (
                     <div>
-                      <span className="text-[--color-wax-muted]">Genre </span>
+                      <span className="text-wax-muted">Genre </span>
                       <span className="text-white">{release.genres.join(', ')}</span>
                     </div>
                   )}
                   {release.styles?.length > 0 && (
                     <div>
-                      <span className="text-[--color-wax-muted]">Style </span>
+                      <span className="text-wax-muted">Style </span>
                       <span className="text-white">{release.styles.join(', ')}</span>
                     </div>
                   )}
                   {release.labels?.length > 0 && (
                     <div>
-                      <span className="text-[--color-wax-muted]">Label </span>
+                      <span className="text-wax-muted">Label </span>
                       <span className="text-white">
                         {release.labels.map(l => `${l.name} (${l.catno})`).join(', ')}
                       </span>
@@ -111,23 +111,23 @@ export default function AlbumDetailDrawer({ record, onClose }: AlbumDetailDrawer
                   )}
                   {release.country && (
                     <div>
-                      <span className="text-[--color-wax-muted]">Country </span>
+                      <span className="text-wax-muted">Country </span>
                       <span className="text-white">{release.country}</span>
                     </div>
                   )}
 
                   {release.tracklist?.length > 0 && (
                     <div>
-                      <h3 className="text-[--color-wax-muted] uppercase text-xs tracking-wider mb-2">
+                      <h3 className="text-wax-muted uppercase text-xs tracking-wider mb-2">
                         Tracklist
                       </h3>
                       <ol className="space-y-1">
                         {release.tracklist.map((t, i) => (
                           <li key={i} className="flex gap-2 text-white">
-                            <span className="text-[--color-wax-muted] w-6 shrink-0">{t.position}</span>
+                            <span className="text-wax-muted w-6 shrink-0">{t.position}</span>
                             <span className="flex-1">{t.title}</span>
                             {t.duration && (
-                              <span className="text-[--color-wax-muted]">{t.duration}</span>
+                              <span className="text-wax-muted">{t.duration}</span>
                             )}
                           </li>
                         ))}
@@ -137,7 +137,7 @@ export default function AlbumDetailDrawer({ record, onClose }: AlbumDetailDrawer
 
                   {release.notes && (
                     <div>
-                      <h3 className="text-[--color-wax-muted] uppercase text-xs tracking-wider mb-1">
+                      <h3 className="text-wax-muted uppercase text-xs tracking-wider mb-1">
                         Notes
                       </h3>
                       <p className="text-gray-300 leading-relaxed">{release.notes}</p>
@@ -148,7 +148,7 @@ export default function AlbumDetailDrawer({ record, onClose }: AlbumDetailDrawer
                     href={`https://www.discogs.com${release.uri}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-[--color-wax-accent] hover:underline text-xs"
+                    className="inline-block text-wax-accent hover:underline text-xs"
                   >
                     View on Discogs ↗
                   </a>

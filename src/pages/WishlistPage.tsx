@@ -12,9 +12,9 @@ export default function WishlistPage() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-57px)]">
-      <div className="px-6 py-4 border-b border-[--color-wax-border] flex items-center justify-between">
+      <div className="px-6 py-4 border-b border-wax-border flex items-center justify-between">
         <h1 className="text-lg font-semibold">Wishlist</h1>
-        <span className="text-sm text-[--color-wax-muted]">
+        <span className="text-sm text-wax-muted">
           {wishlist.length} {wishlist.length === 1 ? 'record' : 'records'}
         </span>
       </div>
